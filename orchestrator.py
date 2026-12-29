@@ -59,7 +59,7 @@ WAIT_TIMEOUT_HRS = 8.0
 REMOVE_AFTER_FOLLOW = False   # True করলে follow-এর পর users.json থেকে সরিয়ে দেবে
 
 DASHBOARD_HOST   = "0.0.0.0"
-DASHBOARD_PORT   = 3334
+DASHBOARD_PORT   = int(os.environ.get("PORT", "3334"))
 
 KEY = bytes([52,62,33,63,68,77,70,42,52,85,43,58,84,36,46,52])
 IV  = bytes([116,114,117,49,42,101,78,33,116,73,67,46,98,125,106,126])
