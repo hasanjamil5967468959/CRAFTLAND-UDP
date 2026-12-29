@@ -37,7 +37,7 @@ except ImportError as e:
 
 # ── CONFIG ────────────────────────────────────────────────────────────────
 TARGET_UID        = getattr(config, "FOLLOW_TARGET_UID", 7733108466)
-TARGET_POOL_SIZE  = 100           # সবসময় কতগুলো অ্যাকাউন্ট সচল থাকবে
+TARGET_POOL_SIZE  = 50           # সবসময় কতগুলো অ্যাকাউন্ট সচল থাকবে
 NAME_PREFIX       = "HASAN"
 REGION            = "BD"
 GEN_THREADS       = 2             # gen.py-এর থ্রেড সংখ্যা (rate limit এড়াতে 2)
