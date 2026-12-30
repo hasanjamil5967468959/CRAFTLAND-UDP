@@ -1,5 +1,6 @@
 httpx
 aiohttp
+aiohttp-socks
 requests
 pycryptodome
 protobuf
