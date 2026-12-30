@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HASAN CR | Free Fire Level Up Bot</title>
+  <style>
+    :root {
+      --bg: #05070b;
+      --panel: #0b0f17;
+      --card: #0e141f;
+      --border: #1b2436;
+      --text: #e6edf7;
+      --dim: #8391a7;
+      --green: #34d399;
+      --green2: #10b981;
+      --blue: #60a5fa;
+      --gold: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 20% -10%, #0f1b2d 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 22px 18px 60px; }
+
+    /* Header */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(180deg, #0c1320, #0a0f18);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand .logo {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, #1f2b45, #0c1220);
+      border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 22px; font-weight: 800;
+      color: var(--green);
+    }
+    .brand h1 { font-size: 20px; margin: 0; letter-spacing: .5px; }
+    .brand .pro {
+      font-size: 11px; background: #1a2333; color: var(--dim);
+      padding: 2px 8px; border-radius: 6px; margin-left: 8px;
+    }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--green); margin-top: 4px;
+    }
+    .live-dot i {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px var(--green); display: inline-block;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      background: #121a28; border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; cursor: pointer;
+      transition: .15s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #172233; border-color: #2a3a55; }
+    .btn.primary { background: #e6edf7; color: #05070b; border-color: #e6edf7; font-weight: 600; }
+    .btn.primary:hover { background: #fff; }
+
+    /* Stats grid */
+    .stats {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1000px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .stat .top { display: flex; align-items: center; gap: 10px; }
+    .stat .icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #111a2a; display: grid; place-items: center; font-size: 18px;
+    }
+    .stat .num { font-size: 26px; font-weight: 800; margin-top: 10px; }
+    .stat .lbl { font-size: 11px; color: var(--dim); letter-spacing: .4px; margin-top: 2px; }
+    .stat.green .num { color: var(--green); }
+    .stat.gold .num { color: var(--gold); }
+    .stat.blue .num { color: var(--blue); }
+
+    /* Section */
+    .panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; margin-bottom: 18px;
+    }
+    .panel h2 {
+      font-size: 14px; margin: 0 0 14px; color: var(--dim);
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* Account card */
+    .acc {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 12px;
+    }
+    .acc-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .acc-id { display: flex; align-items: center; gap: 10px; }
+    .acc-id .avatar {
+      width: 40px; height: 40px; border-radius: 10px; background: #111a2a;
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .acc-id .name { font-weight: 700; font-size: 15px; }
+    .acc-id .uid { font-size: 11px; color: var(--dim); }
+    .badge {
+      font-size: 11px; padding: 4px 10px; border-radius: 20px;
+      border: 1px solid var(--border); background: #101827;
+    }
+    .badge.searching { color: var(--green); border-color: #1f3d33; }
+    .badge.completed { color: var(--gold); border-color: #4a3a1a; }
+    .badge.paused { color: var(--purple); border-color: #2c2550; }
+    .badge.expired { color: var(--red); border-color: #4a1f1f; }
+
+    .acc-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 800px) { .acc-grid { grid-template-columns: 1fr; } }
+    .box {
+      background: #0a0f18; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .box .k { font-size: 10px; color: var(--dim); letter-spacing: .5px; }
+    .box .v { font-size: 14px; font-weight: 700; margin-top: 4px; }
+    .box .v.green { color: var(--green); }
+    .box .v.gold { color: var(--gold); }
+
+    .progress {
+      height: 6px; background: #101827; border-radius: 6px; overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress > div { height: 100%; background: linear-gradient(90deg, #34d399, #60a5fa); }
+    .prog-meta {
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--dim);
+    }
+
+    .acc-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; gap: 10px; flex-wrap: wrap;
+    }
+    .acc-foot .lvl { font-size: 13px; color: var(--text); }
+    .acc-btns { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 8px; background: #121a28;
+      border: 1px solid var(--border); color: var(--text); cursor: pointer;
+      display: grid; place-items: center; font-size: 14px;
+    }
+    .icon-btn:hover { background: #172233; }
+    .icon-btn.red { color: var(--red); }
+
+    /* Logs */
+    .logs {
+      background: #060a12; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; max-height: 220px; overflow-y: auto; font-family: monospace;
+      font-size: 12px; line-height: 1.6;
+    }
+    .logs .line { color: var(--dim); }
+    .logs .line .t { color: #4b5b75; }
+    .logs .line.ok { color: var(--green); }
+    .logs .line.warn { color: var(--gold); }
+    .logs .line.err { color: var(--red); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.7);
+      display: none; align-items: center; justify-content: center; z-index: 99;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; width: 420px; max-width: 92%;
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 16px; }
+    .modal input, .modal textarea {
+      width: 100%; background: #0a0f18; border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 10px 12px;
+      margin-bottom: 10px; font-size: 13px; outline: none;
+    }
+    .modal textarea { min-height: 90px; resize: vertical; }
+    .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+
+    .footer {
+      text-align: center; color: var(--dim); font-size: 12px; margin-top: 30px;
+    }
+    .footer b { color: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo">H</div>
+        <div>
+          <h1>HASAN CR <span class="pro">PRO</span></h1>
+          <div class="live-dot"><i></i> SYSTEM LIVE</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="downloadCompleted()">⬇ Download Completed</button>
+        <button class="btn" onclick="loadStats()">⟳ Refresh</button>
+        <button class="btn primary" onclick="openAddModal()">+ Add Account</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="top"><div class="icon">👥</div></div>
+        <div class="num" id="s-active">0</div>
+        <div class="lbl">ACTIVE ACCOUNTS (LOGGED IN)</div>
+      </div>
+      <div class="stat green">
+        <div class="top"><div class="icon">🗺</div></div>
+        <div class="num" id="s-maps">20 / 20 Valid</div>
+        <div class="lbl">CRAFTLAND MAPS AUDITED</div>
+      </div>
+      <div class="stat">
+        <div class="top"><div class="icon">🎮</div></div>
+        <div class="num" id="s-matches">0</div>
+        <div class="lbl">MATCHES COMPLETED</div>
+      </div>
+      <div class="stat gold">
+        <div class="top"><div class="icon">🏆</div></div>
+        <div class="num" id="s-success">0</div>
+        <div class="lbl">20/20 SUCCESS ACCOUNTS</div>
+      </div>
+      <div class="stat blue">
+        <div class="top"><div class="icon">👤</div></div>
+        <div class="num" id="s-follows">0</div>
+        <div class="lbl">FOLLOWS SENT</div>
+      </div>
+    </div>
+
+    <!-- Processing -->
+    <div class="panel">
+      <h2>Processing · Incomplete Maps</h2>
+      <div id="processing-list"></div>
+    </div>
+
+    <!-- Completed -->
+    <div class="panel">
+      <h2>Completed · 20/20 Accounts</h2>
+      <div id="completed-list"></div>
+    </div>
+
+    <!-- Logs -->
+    <div class="panel">
+      <h2>Live Logs</h2>
+      <div class="logs" id="logs"></div>
+    </div>
+
+    <div class="footer">© <b>HASAN CR</b> · Free Fire Level Up Bot</div>
+  </div>
+
+  <!-- Add Account Modal -->
+  <div class="modal-bg" id="add-modal">
+    <div class="modal">
+      <h3>Add Account</h3>
+      <input id="in-uid" placeholder="UID (for guest)" />
+      <input id="in-pass" placeholder="Password (for guest)" />
+      <textarea id="in-token" placeholder="Or paste JWT token (optional)"></textarea>
+      <div class="row">
+        <button class="btn" onclick="closeAddModal()">Cancel</button>
+        <button class="btn primary" onclick="addAccount()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = "";
+    let lastLogsLen = 0;
+
+    async function fetchJSON(url, opts) {
+      const r = await fetch(url, opts);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }
+
+    async function loadStats() {
+      try {
+        const data = await fetchJSON(API + "/api/stats");
+        document.getElementById("s-active").textContent = data.active_accounts ?? 0;
+        document.getElementById("s-maps").textContent =
+          (data.craftland_summary?.valid_maps_count ?? 0) + " / " +
+          (data.craftland_summary?.total_maps ?? 20) + " Valid";
+        document.getElementById("s-matches").textContent = data.total_matches ?? 0;
+        document.getElementById("s-success").textContent =
+          data.completed_accounts?.length ?? 0;
+        document.getElementById("s-follows").textContent = data.follow_ok ?? 0;
+
+        renderAccounts(data.accounts || []);
+        renderLogs(data.logs || []);
+      } catch (e) {
+        console.error("stats error", e);
+      }
+    }
+
+    function renderAccounts(accounts) {
+      const proc = accounts.filter(a => !a.craftland?.is_completed);
+      const comp = accounts.filter(a => a.craftland?.is_completed);
+      document.getElementById("processing-list").innerHTML =
+        proc.length ? proc.map(accCard).join("") : `<div style="color:#8391a7;font-size:13px">No accounts in progress.</div>`;
+      document.getElementById("completed-list").innerHTML =
+        comp.length ? comp.map(accCard).join("") : `<div style="color:#8391a7;font-size:13px">No completed accounts yet.</div>`;
+    }
+
+    function accCard(a) {
+      const done = a.craftland?.completed_count ?? 0;
+      const total = a.craftland?.total_required ?? 20;
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      const status = (a.status || "CONNECTING").toUpperCase();
+      const statusCls =
+        status.includes("COMPLETED") ? "completed" :
+        status.includes("PAUSED") ? "paused" :
+        status.includes("EXPIRED") || status.includes("STOPPED") ? "expired" :
+        "searching";
+      const followed = a.followed ? `<span class="badge completed">FOLLOWED</span>` : "";
+      const nextMap = a.craftland?.current_map || "-";
+      const cluster = a.craftland?.current_cluster || "-";
+      const remaining = a.craftland?.remaining_count ?? (total - done);
+      return `
+        <div class="acc">
+          <div class="acc-head">
+            <div class="acc-id">
+              <div class="avatar">👤</div>
+              <div>
+                <div class="name">${escapeHtml(a.nickname || a.uid)}</div>
+                <div class="uid">UID: ${escapeHtml(a.display_uid || a.uid)}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              ${followed}
+              <span class="badge ${statusCls}">${status}</span>
+            </div>
+          </div>
+
+          <div class="acc-grid">
+            <div class="box">
+              <div class="k">MAPS DONE</div>
+              <div class="v green">${done} / ${total}</div>
+            </div>
+            <div class="box">
+              <div class="k">REMAINING</div>
+              <div class="v gold">${remaining}</div>
+            </div>
+            <div class="box">
+              <div class="k">CLUSTER</div>
+              <div class="v">${escapeHtml(cluster)}</div>
+            </div>
+          </div>
+
+          <div class="progress"><div style="width:${pct}%"></div></div>
+          <div class="prog-meta">
+            <span>Target: ${escapeHtml(nextMap)}</span>
+            <span>Progress: ${pct}%</span>
+          </div>
+
+          <div class="acc-foot">
+            <div class="lvl">Level ${a.level ?? 1} · ${a.current_exp ?? 0} EXP</div>
+            <div class="acc-btns">
+              <button class="icon-btn" title="Refresh" onclick="accRefresh('${a.uid}')">⟳</button>
+              <button class="icon-btn" title="Pause/Resume" onclick="accPause('${a.uid}')">⏸</button>
+              <button class="icon-btn red" title="Delete" onclick="accDelete('${a.uid}')">🗑</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLogs(logs) {
+      const box = document.getElementById("logs");
+      box.innerHTML = logs.slice(-80).map(l => {
+        const cls = l.level === "success" ? "ok" : l.level === "warning" ? "warn" : l.level === "error" ? "err" : "";
+        return `<div class="line ${cls}"><span class="t">[${l.time}]</span> ${escapeHtml(l.message)}</div>`;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[c]));
+    }
+
+    async function accRefresh(uid) {
+      await fetchJSON(API + "/api/account/refresh", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({uid})
+      });
+      loadStats();
+    }
+    async function accPause(uid) {
+      await fetchJSON(API + "/api/account/pause", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({uid})
+      });
+      loadStats();
+    }
+    async function accDelete(uid) {
+      if (!confirm("Delete account " + uid + "?")) return;
+      await fetchJSON(API + "/api/account/delete", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({uid})
+      });
+      loadStats();
+    }
+
+    function openAddModal() { document.getElementById("add-modal").classList.add("show"); }
+    function closeAddModal() { document.getElementById("add-modal").classList.remove("show"); }
+
+    async function addAccount() {
+      const uid = document.getElementById("in-uid").value.trim();
+      const password = document.getElementById("in-pass").value.trim();
+      const token = document.getElementById("in-token").value.trim();
+      let payload;
+      if (uid && password) payload = {uid, password};
+      else if (token) payload = {token};
+      else { alert("Enter UID+password or token"); return; }
+
+      await fetchJSON(API + "/api/account/add", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+      closeAddModal();
+      document.getElementById("in-uid").value = "";
+      document.getElementById("in-pass").value = "";
+      document.getElementById("in-token").value = "";
+      loadStats();
+    }
+
+    function downloadCompleted() {
+      window.open(API + "/api/accounts/completed/download", "_blank");
+    }
+
+    loadStats();
+    setInterval(loadStats, 5000);
+  </script>
+</body>
+</html>
