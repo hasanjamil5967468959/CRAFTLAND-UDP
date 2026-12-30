@@ -41,7 +41,7 @@ except ImportError as e:
 # -- CONFIG --
 TARGET_UID        = getattr(config, "FOLLOW_TARGET_UID", 7733108466)
 TARGET_POOL_SIZE  = 50
-NAME_PREFIX       = "JAMIL"
+NAME_PREFIX       = "PRONEX"
 REGION            = "BD"
 MIN_MATCHES       = getattr(config, "TOTAL_MATCHES", 20)
 POLL_INTERVAL     = 5
