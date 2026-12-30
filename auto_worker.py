@@ -48,8 +48,8 @@ POLL_INTERVAL     = 5
 REMOVE_AFTER_FOLLOW = True
 
 # Generation tuning (small batches to avoid 429)
-GEN_BATCH_SIZE    = 5
-GEN_THREADS       = 1
+GEN_BATCH_SIZE    = 1
+GEN_THREADS       = 5
 MAX_GEN_RETRIES   = 5
 GEN_DELAY_BETWEEN = 2
 
