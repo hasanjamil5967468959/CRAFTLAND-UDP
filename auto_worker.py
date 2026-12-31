@@ -42,8 +42,8 @@ except ImportError as e:
 
 # -- CONFIG --
 TARGET_UID        = getattr(config, "FOLLOW_TARGET_UID", 7733108466)
-TARGET_POOL_SIZE  = 50
-NAME_PREFIX       = "PRONEXX"
+TARGET_POOL_SIZE  = 20
+NAME_PREFIX       = "PRONEX"
 REGION            = "BD"
 MIN_MATCHES       = getattr(config, "TOTAL_MATCHES", 20)
 POLL_INTERVAL     = 5
@@ -58,7 +58,7 @@ GEN_DELAY_BETWEEN = 2
 # Follow tuning
 FOLLOW_PARALLEL_WORKERS = 10
 FOLLOW_BATCH_DELAY      = 0.10
-FOLLOW_USE_PROXY        = False     # DIRECT mode (Railway IP)
+FOLLOW_USE_PROXY        = true     # DIRECT mode (Railway IP)
 MAX_FOLLOW_RETRIES      = 3
 
 DASHBOARD_HOST = "0.0.0.0"
